@@ -1,0 +1,10 @@
+{
+  "catalog_schema_version": "1.0",
+  "catalog_version": "0.1.0",
+  "updated_at": "2026-12-16",
+  "models": [],
+  "notes": [
+    "No model in this initial catalogue is approved for installation.",
+    "Example manifests are templates and must not be treated as downloadable model entries."
+  ]
+}
