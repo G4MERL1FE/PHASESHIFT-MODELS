@@ -1,0 +1,68 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "PHASESHIFT model manifest",
+  "type": "object",
+  "required": ["schema_version", "model_id", "display_name", "version", "status", "task", "source", "artifacts", "runtime", "licensing", "validation"],
+  "properties": {
+    "schema_version": {"type": "string"},
+    "model_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9._-]+$"},
+    "display_name": {"type": "string", "minLength": 1},
+    "version": {"type": "string"},
+    "status": {"enum": ["placeholder", "experimental", "stable", "deprecated", "withdrawn"]},
+    "task": {"type": "string"},
+    "description": {"type": "string"},
+    "source": {
+      "type": "object",
+      "required": ["provider", "url", "revision"],
+      "properties": {
+        "provider": {"type": "string"},
+        "url": {"type": "string", "format": "uri"},
+        "revision": {"type": "string"}
+      },
+      "additionalProperties": false
+    },
+    "artifacts": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["filename", "url", "sha256", "size_bytes"],
+        "properties": {
+          "filename": {"type": "string"},
+          "url": {"type": "string", "format": "uri"},
+          "sha256": {"type": "string", "pattern": "^[a-fA-F0-9]{64}$"},
+          "size_bytes": {"type": "integer", "minimum": 1}
+        },
+        "additionalProperties": false
+      }
+    },
+    "runtime": {
+      "type": "object",
+      "required": ["formats", "providers", "minimum_ram_gb"],
+      "properties": {
+        "formats": {"type": "array", "items": {"type": "string"}},
+        "providers": {"type": "array", "items": {"enum": ["cpu", "amd", "nvidia", "intel"]}},
+        "minimum_ram_gb": {"type": "number", "minimum": 0},
+        "minimum_vram_gb": {"type": ["number", "null"], "minimum": 0}
+      }
+    },
+    "licensing": {
+      "type": "object",
+      "required": ["spdx_id", "redistribution", "attribution"],
+      "properties": {
+        "spdx_id": {"type": "string"},
+        "redistribution": {"enum": ["approved", "not-approved", "source-download-only", "review-required"]},
+        "attribution": {"type": "string"}
+      }
+    },
+    "validation": {
+      "type": "object",
+      "required": ["quality_status", "cpu_tested", "gpu_tested"],
+      "properties": {
+        "quality_status": {"enum": ["untested", "experimental", "validated", "rejected"]},
+        "cpu_tested": {"type": "boolean"},
+        "gpu_tested": {"type": "boolean"}
+      }
+    }
+  },
+  "additionalProperties": false
+}
